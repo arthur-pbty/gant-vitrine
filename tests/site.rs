@@ -219,3 +219,51 @@ async fn photos_et_videos_s_ouvrent_dans_la_visionneuse() {
         assert_eq!(html.matches(" zoom\"").count(), 7, "{page}");
     }
 }
+
+#[tokio::test]
+async fn referencement_videos_et_sitemap() {
+    use gant::pages::medias::VIDEOS;
+    let html = texte("/").await;
+    assert_eq!(
+        html.matches("\"@type\":\"VideoObject\"").count(),
+        VIDEOS.len()
+    );
+    let s = texte("/sitemap.xml").await;
+    assert_eq!(s.matches("<lastmod>").count(), 6);
+    assert_eq!(s.matches("<video:video>").count(), 2 * VIDEOS.len());
+    assert_eq!(s.matches("<image:image>").count(), 4);
+    assert!(
+        !s.contains("l'"),
+        "apostrophes non échappées dans le sitemap"
+    );
+    // Toutes les adresses du sitemap répondent.
+    for loc in s
+        .split("<loc>")
+        .skip(1)
+        .chain(s.split("_loc>").skip(1))
+        .chain(s.split("<image:loc>").skip(1))
+    {
+        let url = loc.split('<').next().unwrap();
+        if !url.starts_with("https://") {
+            continue;
+        }
+        let chemin = url.strip_prefix("https://gant.arthurp.fr").unwrap();
+        assert_eq!(get(chemin).await.status(), 200, "{url}");
+    }
+    // Description courte (Google coupe vers 155 caractères).
+    for page in ["/", "/en/"] {
+        let h = texte(page).await;
+        let d = h
+            .split("name=\"description\" content=\"")
+            .nth(1)
+            .unwrap()
+            .split('"')
+            .next()
+            .unwrap();
+        assert!(
+            d.chars().count() <= 160,
+            "{page} : description de {} caractères",
+            d.chars().count()
+        );
+    }
+}

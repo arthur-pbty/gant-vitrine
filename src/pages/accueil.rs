@@ -2,6 +2,7 @@
 
 use crate::assets::url;
 use crate::pages::gabarit::{feuille, gabarit, video, Page, DEPOT_JEU, DEPOT_SITE, SITE};
+use crate::pages::medias;
 use crate::Langue;
 use maud::{html, Markup, PreEscaped};
 
@@ -23,7 +24,9 @@ pub fn page(l: Langue) -> String {
             { "@type": "Person", "name": "Amine Jebali" }
         ],
         "isBasedOn": DEPOT_JEU,
-        "keywords": "Arduino, Python, three.js, gesture recognition, hackathon"
+        "keywords": "Arduino, Python, three.js, gesture recognition, hackathon",
+        "image": format!("{SITE}{}", url(l.t("og/carte.jpg", "og/card.jpg"))),
+        "video": medias::VIDEOS.iter().map(|v| medias::video_jsonld(v, l)).collect::<Vec<_>>()
     });
     gabarit(
         Page {
@@ -49,8 +52,8 @@ pub fn page(l: Langue) -> String {
     )
 }
 
-const DESCRIPTION_FR: &str = "Un gant à capteurs et un ordinateur qui reconnaît ton geste pendant que ta main s'ouvre, pour jouer le coup gagnant avant la fin. Projet du hackathon de l'IUT de Bordeaux.";
-const DESCRIPTION_EN: &str = "A sensor glove and a computer that recognises your move while your hand is still opening, and plays the winning move before you finish. IUT de Bordeaux hackathon project.";
+const DESCRIPTION_FR: &str = "Pierre-feuille-ciseau avec un gant à capteurs : l'ordinateur devine ton geste pendant que ta main s'ouvre. Hackathon de l'IUT de Bordeaux.";
+const DESCRIPTION_EN: &str = "Rock-paper-scissors with a sensor glove: the computer guesses your move while your hand is still opening. IUT de Bordeaux hackathon.";
 
 fn couverture(l: Langue) -> Markup {
     html! {
@@ -81,7 +84,7 @@ fn couverture(l: Langue) -> Markup {
                 }
             }
             div.cover-right {
-                (video("partie", l.t("Trois manches à l'écran : à chaque fois, l'ordinateur joue le coup qui bat celui du joueur.", "Three rounds on screen: each time, the computer plays the move that beats the player's."), "ecran"))
+                (video(l, "partie", "ecran"))
                 div.pastille aria-hidden="true" { (l.t("codé en", "built in")) br; b { (l.t("1 jour", "1 day")) } }
             }
         }
@@ -113,7 +116,7 @@ fn principe(l: Langue) -> Markup {
                     }
                 }
                 div {
-                    (video("en-vrai", l.t("Le gant pendant une partie : la main s'ouvre, l'écran affiche déjà le coup de l'ordinateur.", "The glove during a game: the hand opens, the screen already shows the computer's move."), "film"))
+                    (video(l, "en-vrai", "film"))
                     p.legende { (l.t("En vrai, au hackathon : la main n'a pas fini de s'ouvrir que l'ordinateur a joué.", "For real, at the hackathon: the hand hasn't finished opening and the computer has played.")) }
                 }
             }
@@ -164,7 +167,7 @@ fn gant(l: Langue) -> Markup {
             }
             div.galerie {
                 figure.photo.penche.zoom { img src=(url("media/gant-porte.jpg")) alt=(l.t("Le gant porté : un capteur sur chaque doigt et la carte électronique sur le dos de la main.", "The glove worn: a sensor on each finger and the circuit board on the back of the hand.")) loading="lazy" width="825" height="1100"; figcaption { (l.t("Porté", "Worn")) } }
-                (video("gant", l.t("La main se ferme et s'ouvre avec le gant.", "The hand closes and opens with the glove on."), "photo"))
+                (video(l, "gant", "photo"))
                 figure.photo.penche-autre.zoom { img src=(url("media/kit.jpg")) alt=(l.t("Les pièces avant montage : les bagues des doigts, la carte et l'Arduino.", "The parts before assembly: the finger rings, the board and the Arduino.")) loading="lazy" width="825" height="1100"; figcaption { (l.t("En pièces", "In parts")) } }
             }
             dl.faits {
@@ -241,7 +244,7 @@ fn capot(l: Langue) -> Markup {
                 }
             }
             div.deux.inverse {
-                (video("main-3d", l.t("La main 3D à l'écran suit les doigts et le poignet de la vraie main.", "The 3D hand on screen follows the fingers and wrist of the real hand."), "film vertical"))
+                (video(l, "main-3d", "film vertical"))
                 div.explications {
                     h3 { (l.t("La main 3D suit la tienne", "The 3D hand follows yours")) }
                     p { (l.t(
@@ -282,7 +285,7 @@ fn rock(l: Langue) -> Markup {
                 p { (l.t("Fais les cornes avec la main, et le jeu part en concert.", "Make the horns with your hand, and the game turns into a concert.")) }
             }
             div.deux {
-                (video("rock", l.t("Le signe rock avec le gant : à l'écran, flammes, projecteurs et guitares.", "The rock sign with the glove: on screen, fire, spotlights and guitars."), "film"))
+                (video(l, "rock", "film"))
                 div.explications {
                     p { (l.t(
                         "Index et auriculaire tendus, majeur et annulaire pliés : la scène passe de nuit, des flammes montent, deux guitares arrivent en tournoyant, et les deux mains secouent la tête en rythme. Le concert dure tant que tu gardes le signe.",

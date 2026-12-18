@@ -51,9 +51,19 @@ fn redirection(vers: &'static str) -> Response {
     (StatusCode::PERMANENT_REDIRECT, [(header::LOCATION, vers)]).into_response()
 }
 
+/// Échappement XML minimal pour les textes du sitemap.
+fn xml(t: &str) -> String {
+    t.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('\'', "&apos;")
+        .replace('"', "&quot;")
+}
+
 async fn sitemap() -> Response {
+    use pages::medias::{MISE_A_JOUR, PHOTOS, VIDEOS};
     let mut s = String::from(
-        r#"<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">"#,
+        r#"<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">"#,
     );
     for (fr, en) in [
         ("/", "/en/"),
@@ -63,8 +73,29 @@ async fn sitemap() -> Response {
         let alternes = format!(
             r#"<xhtml:link rel="alternate" hreflang="fr" href="{SITE}{fr}"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}{en}"/><xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{fr}"/>"#
         );
-        for chemin in [fr, en] {
-            s += &format!("<url><loc>{SITE}{chemin}</loc>{alternes}</url>");
+        for (chemin, l) in [(fr, Langue::Fr), (en, Langue::En)] {
+            s += &format!(
+                "<url><loc>{SITE}{chemin}</loc><lastmod>{MISE_A_JOUR}</lastmod>{alternes}"
+            );
+            if fr == "/" {
+                for (nom, ..) in PHOTOS {
+                    s += &format!(
+                        "<image:image><image:loc>{SITE}{}</image:loc></image:image>",
+                        assets::url(&format!("media/{nom}.jpg"))
+                    );
+                }
+                for v in &VIDEOS {
+                    s += &format!(
+                        "<video:video><video:thumbnail_loc>{}</video:thumbnail_loc><video:title>{}</video:title><video:description>{}</video:description><video:content_loc>{}</video:content_loc><video:duration>{}</video:duration><video:publication_date>{MISE_A_JOUR}T00:00:00+01:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>",
+                        v.image(),
+                        xml(v.titre(l)),
+                        xml(v.description(l)),
+                        v.fichier(),
+                        v.secondes
+                    );
+                }
+            }
+            s += "</url>";
         }
     }
     s += "</urlset>";
@@ -78,7 +109,7 @@ async fn sitemap() -> Response {
 async fn robots() -> Response {
     (
         [(header::CONTENT_TYPE, "text/plain; charset=utf-8")],
-        format!("User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n"),
+        format!("User-agent: *\nAllow: /\nDisallow: /healthz\nSitemap: {SITE}/sitemap.xml\n"),
     )
         .into_response()
 }

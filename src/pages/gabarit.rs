@@ -130,10 +130,11 @@ pub fn jsonld(valeur: &serde_json::Value) -> Markup {
 }
 
 /// Une vidéo muette en boucle, lue quand elle est à l'écran (site.js) ; sans JS, les contrôles suffisent.
-pub fn video(nom: &str, alt: &str, classe: &str) -> Markup {
+pub fn video(l: Langue, nom: &str, classe: &str) -> Markup {
+    let v = crate::pages::medias::video(nom);
     html! {
         figure.(classe).zoom {
-            video src=(url(&format!("media/{nom}.mp4"))) poster=(url(&format!("media/{nom}.jpg"))) muted loop playsinline preload="metadata" controls aria-label=(alt) data-auto {}
+            video src=(url(&format!("media/{nom}.mp4"))) poster=(url(&format!("media/{nom}.jpg"))) muted loop playsinline preload="metadata" controls title=(v.titre(l)) aria-label=(v.description(l)) data-auto {}
         }
     }
 }
