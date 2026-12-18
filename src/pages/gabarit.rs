@@ -103,6 +103,7 @@ pub fn gabarit(p: Page, contenu: Markup) -> String {
                     }
                 }
                 main.page-stack #contenu { (contenu) }
+                (visionneuse(l))
                 (mes_sites::mes_sites(l))
                 footer.website-footer {
                     span { "© 2026 Arthur Puechberty" }
@@ -131,8 +132,32 @@ pub fn jsonld(valeur: &serde_json::Value) -> Markup {
 /// Une vidéo muette en boucle, lue quand elle est à l'écran (site.js) ; sans JS, les contrôles suffisent.
 pub fn video(nom: &str, alt: &str, classe: &str) -> Markup {
     html! {
-        figure.(classe) {
+        figure.(classe).zoom {
             video src=(url(&format!("media/{nom}.mp4"))) poster=(url(&format!("media/{nom}.jpg"))) muted loop playsinline preload="metadata" controls aria-label=(alt) data-auto {}
+        }
+    }
+}
+
+/// La visionneuse plein écran du portfolio (site.js l'ouvre au clic sur une photo ou une vidéo).
+fn visionneuse(l: Langue) -> Markup {
+    html! {
+        div.zoom-dialog #zoom-dialog role="dialog" aria-modal="true" aria-label=(l.t("Photo ou vidéo agrandie", "Enlarged photo or video")) aria-hidden="true" hidden {
+            div.zoom-backdrop {}
+            div.zoom-ui {
+                div.zoom-toolbar {
+                    span { (l.t("LE GANT / GALERIE", "THE GLOVE / GALLERY")) }
+                    button.zoom-close type="button" aria-label=(l.t("Fermer", "Close")) { (l.t("FERMER", "CLOSE")) " " span aria-hidden="true" { "×" } }
+                }
+                div.zoom-stage {
+                    button.zoom-prev type="button" aria-label=(l.t("Précédente", "Previous")) { span aria-hidden="true" { "←" } }
+                    figure.zoom-figure { div.zoom-art {} figcaption.zoom-caption {} }
+                    button.zoom-next type="button" aria-label=(l.t("Suivante", "Next")) { span aria-hidden="true" { "→" } }
+                }
+                div.zoom-foot {
+                    span.zoom-count aria-live="polite" {}
+                    span { (l.t("← → NAVIGUER · ÉCHAP POUR FERMER", "← → NAVIGATE · ESC TO CLOSE")) }
+                }
+            }
         }
     }
 }

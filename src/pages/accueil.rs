@@ -74,8 +74,8 @@ fn couverture(l: Langue) -> Markup {
                         ))) }
                         p { (l.t("Construit en une journée, à deux, au hackathon de l'IUT de Bordeaux.", "Built in one day, by two of us, at the IUT de Bordeaux hackathon.")) }
                         div.actions {
-                            a.bouton href=(DEPOT_JEU) { (l.t("Le code sur GitHub ↗", "Code on GitHub ↗")) }
-                            a.bouton.secondaire href="#principe" { (l.t("Comment ça marche ↓", "How it works ↓")) }
+                            a.bouton href=(DEPOT_JEU) { (l.t("Le code sur GitHub ↗", "Code on GitHub ↗")) }
+                            a.bouton.secondaire href="#principe" { (l.t("Comment ça marche ↓", "How it works ↓")) }
                         }
                     }
                 }
@@ -163,9 +163,9 @@ fn gant(l: Langue) -> Markup {
                 p { (l.t("Du plastique souple imprimé en 3D, des fils et quatre capteurs.", "Soft 3D-printed plastic, wires and four sensors.")) }
             }
             div.galerie {
-                figure.photo.penche { img src=(url("media/gant-porte.jpg")) alt=(l.t("Le gant porté : un capteur sur chaque doigt et la carte électronique sur le dos de la main.", "The glove worn: a sensor on each finger and the circuit board on the back of the hand.")) loading="lazy" width="825" height="1100"; figcaption { (l.t("Porté", "Worn")) } }
+                figure.photo.penche.zoom { img src=(url("media/gant-porte.jpg")) alt=(l.t("Le gant porté : un capteur sur chaque doigt et la carte électronique sur le dos de la main.", "The glove worn: a sensor on each finger and the circuit board on the back of the hand.")) loading="lazy" width="825" height="1100"; figcaption { (l.t("Porté", "Worn")) } }
                 (video("gant", l.t("La main se ferme et s'ouvre avec le gant.", "The hand closes and opens with the glove on."), "photo"))
-                figure.photo.penche-autre { img src=(url("media/kit.jpg")) alt=(l.t("Les pièces avant montage : les bagues des doigts, la carte et l'Arduino.", "The parts before assembly: the finger rings, the board and the Arduino.")) loading="lazy" width="825" height="1100"; figcaption { (l.t("En pièces", "In parts")) } }
+                figure.photo.penche-autre.zoom { img src=(url("media/kit.jpg")) alt=(l.t("Les pièces avant montage : les bagues des doigts, la carte et l'Arduino.", "The parts before assembly: the finger rings, the board and the Arduino.")) loading="lazy" width="825" height="1100"; figcaption { (l.t("En pièces", "In parts")) } }
             }
             dl.faits {
                 @for (cle, valeur) in faits { div { dt { (cle) } dd { (valeur) } } }
@@ -344,8 +344,8 @@ fn code(l: Langue) -> Markup {
                         "The tests replay full rounds with hands taken from the real recordings: fist, countdown, move. They run on GitHub on every change. A simulation mode also runs the game without any hardware.",
                     )) }
                     div.actions {
-                        a.bouton href=(DEPOT_JEU) { (l.t("Le dépôt du jeu ↗", "Game repository ↗")) }
-                        a.bouton.secondaire href=(DEPOT_SITE) { (l.t("Le code de ce site (Rust) ↗", "This site's code (Rust) ↗")) }
+                        a.bouton href=(DEPOT_JEU) { (l.t("Le dépôt du jeu ↗", "Game repository ↗")) }
+                        a.bouton.secondaire href=(DEPOT_SITE) { (l.t("Le code de ce site (Rust) ↗", "This site's code (Rust) ↗")) }
                     }
                 }
                 div.explications {

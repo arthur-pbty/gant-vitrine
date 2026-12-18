@@ -206,3 +206,16 @@ async fn sitemap_robots_sante() {
     assert_eq!(texte("/healthz").await, "ok\n");
     assert_eq!(get("/favicon.ico").await.status(), 200);
 }
+
+#[tokio::test]
+async fn photos_et_videos_s_ouvrent_dans_la_visionneuse() {
+    for page in ["/", "/en/"] {
+        let html = texte(page).await;
+        assert!(
+            html.contains("id=\"zoom-dialog\""),
+            "{page} : visionneuse absente"
+        );
+        // 2 photos + 5 vidéos, toutes cliquables
+        assert_eq!(html.matches(" zoom\"").count(), 7, "{page}");
+    }
+}

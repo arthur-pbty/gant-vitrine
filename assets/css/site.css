@@ -225,3 +225,60 @@ video{display:block;width:100%;height:auto;background:#1e252b}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.topbar,.lang-hint,video{display:none!important}.sheet{box-shadow:none;break-inside:avoid}}
+
+/* Visionneuse plein écran (copie de celle du portfolio, vidéos en plus) */
+figure.zoom{position:relative;cursor:zoom-in}
+figure.zoom::before{content:"↗";position:absolute;z-index:7;top:13px;right:13px;width:35px;height:35px;display:grid;place-items:center;background:rgba(248,247,241,.93);color:#202d48;font:700 20px var(--display);opacity:0;transform:translateY(6px);transition:opacity .2s ease,transform .2s ease;pointer-events:none;box-shadow:0 2px 12px #101c2633}
+figure.zoom:hover::before,figure.zoom:focus-visible::before{opacity:1;transform:none}
+figure.zoom:focus-visible{outline:4px solid var(--coral);outline-offset:4px}
+.zoom-dialog[hidden]{display:none!important}
+.zoom-dialog{position:fixed;inset:0;z-index:200;display:flex;align-items:stretch;justify-content:center;color:#fbfaf5;opacity:0;transition:opacity .28s ease}
+.zoom-dialog.is-open{opacity:1}
+.zoom-backdrop{position:absolute;inset:0;background:rgba(10,18,36,.95);backdrop-filter:blur(13px)}
+.zoom-ui{position:relative;display:flex;flex-direction:column;width:min(1500px,100%);padding:clamp(17px,3vw,37px);pointer-events:none}
+.zoom-toolbar,.zoom-stage,.zoom-foot{pointer-events:auto}
+.zoom-toolbar,.zoom-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;font:500 11px/1.4 var(--mono);letter-spacing:.12em}
+.zoom-toolbar{border-bottom:1px solid #e7e9ee44;padding-bottom:13px}
+.zoom-close{display:flex;align-items:center;gap:12px;background:none;border:0;color:white;font:500 12px var(--mono);letter-spacing:.1em;padding:4px 2px}
+.zoom-close span{font:400 32px/1 var(--display)}
+.zoom-close:hover{color:var(--yellow)}
+.zoom-stage{flex:1;display:grid;grid-template-columns:65px minmax(0,1fr) 65px;gap:13px;align-items:center;min-height:0}
+.zoom-figure{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;min-width:0;max-height:100%}
+.zoom-art{display:flex;align-items:center;justify-content:center;max-width:100%;max-height:calc(100dvh - 195px);filter:drop-shadow(0 24px 37px #0009);transform-origin:center center}
+.zoom-art img{display:block;position:static;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 195px);object-fit:contain;border:7px solid #fff;background:white;filter:none}
+.zoom-art svg{display:block;width:min(850px,75vw);height:min(63dvh,620px);border:7px solid #fff;background:white}
+.zoom-caption{font:500 12px/1.5 var(--mono);max-width:90%;color:#e7e9ef;text-align:center}
+.zoom-prev,.zoom-next{width:55px;height:55px;border:1px solid #fff7;background:#fff1;color:white;font:31px/1 var(--display);transition:background .2s ease,transform .2s ease}
+.zoom-prev:hover,.zoom-next:hover{background:#fff4;transform:scale(1.04)}
+.zoom-foot{border-top:1px solid #e7e9ee44;padding-top:14px}
+.zoom-count{color:var(--yellow)}
+.zoom-art video{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 195px);border:7px solid #fff;background:#1e252b}
+@media (max-width:740px){
+  figure.zoom::before{opacity:.85;transform:none;width:27px;height:27px;top:8px;right:8px;font-size:17px}
+  .zoom-ui{padding:17px 12px 23px}
+  .zoom-stage{grid-template-columns:33px minmax(0,1fr) 33px;gap:5px}
+  .zoom-prev,.zoom-next{width:32px;height:43px;font-size:21px}
+  .zoom-art img,.zoom-art video{border-width:4px;max-height:calc(100dvh - 215px)}
+  .zoom-toolbar,.zoom-foot{font-size:9px}.zoom-foot span:last-child{font-size:9px;letter-spacing:0}
+  .zoom-caption{font-size:10px}
+}
+@media (prefers-reduced-motion:reduce){.zoom-dialog,figure.zoom::before{transition:none!important}}
+@media print{.zoom-dialog{display:none!important}}
+
+/* Téléphone : rien ne doit dépasser de l'écran */
+.deux>*,.chiffres>*,.galerie>*{min-width:0}
+.deux{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.explications,.etapes p,.note,.lire{overflow-wrap:break-word}
+@media (max-width:820px){.deux{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){
+  .brand-outil{display:none}
+  .topbar{gap:8px}
+  .brand{font-size:14px;white-space:nowrap}
+  .cover-issue{flex-wrap:wrap;row-gap:6px}
+  .cover-issue .slash{display:none}
+  .cover-issue{column-gap:16px}
+  .cover-title h1{font-size:clamp(46px,16vw,72px)}
+  .cover-title .turn{font-size:24px}
+  .chaine b{font-size:18px}
+  .extrait pre{font-size:11.5px}
+}
