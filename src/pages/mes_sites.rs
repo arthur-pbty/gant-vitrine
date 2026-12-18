@@ -1,11 +1,10 @@
-//! Bloc « Mes sites », commun aux sites d'arthurp.fr (référence : plan harmonisation-sites du dépôt portfolio).
-//! Copie exacte de la liste des autres sites : cette page de projet n'en fait pas partie, aucun site n'est marqué.
+//! Bloc « Mes sites », commun aux onze sites d'arthurp.fr (référence : plan harmonisation-sites du dépôt portfolio).
 
 use crate::Langue;
 use maud::{html, Markup};
 
 /// (adresse, nom, phrase, nom anglais, phrase anglaise), dans l'ordre du bloc.
-pub const SITES: [(&str, &str, &str, &str, &str); 9] = [
+pub const SITES: [(&str, &str, &str, &str, &str); 11] = [
     (
         "https://arthurp.fr",
         "Le hub",
@@ -69,6 +68,20 @@ pub const SITES: [(&str, &str, &str, &str, &str); 9] = [
         "Clock",
         "Clock, timer and alarm in your browser.",
     ),
+    (
+        "https://gant.arthurp.fr",
+        "Le gant",
+        "Le gant qui joue à pierre, feuille, ciseaux.",
+        "The glove",
+        "The glove that plays rock, paper, scissors.",
+    ),
+    (
+        "https://plugins.arthurp.fr",
+        "Plugins",
+        "Mes plugins pour la barre d'Omarchy.",
+        "Plugins",
+        "My plugins for the Omarchy bar.",
+    ),
 ];
 
 /// Bouton de la barre du haut qui descend vers le bloc.
@@ -76,7 +89,7 @@ pub fn bouton(l: Langue) -> Markup {
     html! { a.vers-mes-sites href="#mes-sites" { span.vms-tous { (l.t("Tous ", "All ")) } (l.t("mes sites", "my sites")) } }
 }
 
-pub fn mes_sites(l: Langue) -> Markup {
+pub fn mes_sites(courant: &str, l: Langue) -> Markup {
     html! {
         section.mes-sites #mes-sites aria-labelledby="mes-sites-titre" {
             div.mes-sites-tete {
@@ -86,7 +99,13 @@ pub fn mes_sites(l: Langue) -> Markup {
             }
             ol.mes-sites-liste {
                 @for (i, (url, nom, phrase, nom_en, phrase_en)) in SITES.iter().enumerate() {
-                    li { a href=(l.site(url)) { span.n { (format!("{:02}", i + 1)) } b { (l.t(nom, nom_en)) } span { (l.t(phrase, phrase_en)) } } }
+                    li {
+                        @if *url == courant {
+                            span aria-current="page" { span.n { (format!("{:02}", i + 1)) } b { (l.t(nom, nom_en)) } span { (l.t(phrase, phrase_en)) } em { (l.t("vous êtes ici", "you are here")) } }
+                        } @else {
+                            a href=(l.site(url)) { span.n { (format!("{:02}", i + 1)) } b { (l.t(nom, nom_en)) } span { (l.t(phrase, phrase_en)) } }
+                        }
+                    }
                 }
             }
         }

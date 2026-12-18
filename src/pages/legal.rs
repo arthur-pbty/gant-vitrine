@@ -91,12 +91,14 @@ pub fn confidentialite(l: Langue) -> String {
             "/en/privacy",
             "/confidentialite",
             "Confidentialité — Le gant d'Arthur Puechberty",
-            "Confidentialité sur gant.arthurp.fr : aucun cookie, aucune mesure d'audience.",
+            "Confidentialité sur gant.arthurp.fr : aucun cookie, mesure d'audience anonyme.",
             "Confidentialité",
             true,
             html! {
-                h2 { "Cookies, publicité, mesure d'audience" }
-                p { "Ce site ne dépose aucun cookie, ne contient aucune publicité, ne mesure pas l'audience, ne propose aucun formulaire et ne crée aucun compte." }
+                h2 { "Cookies et publicité" }
+                p { "Ce site ne dépose aucun cookie, ne contient aucune publicité, ne propose aucun formulaire et ne crée aucun compte." }
+                h2 { "Mesure d'audience" }
+                p { "Les visites sont comptées avec Umami, un outil libre hébergé sur mon propre serveur : sans cookie, sans publicité ni revente, et sans conserver votre adresse IP (elle sert seulement à déduire le pays, puis n'est pas enregistrée). Les statistiques sont anonymes et agrégées : pages vues, pays, navigateur, système, taille d'écran et site d'origine, ainsi que les clics sur les liens (seulement le domaine visé) et les envois de formulaire (sans leur contenu)." }
                 h2 { "Choix de langue" }
                 p { "Si vous fermez le bandeau qui propose la version anglaise, ce choix est enregistré dans votre navigateur (stockage local) pour ne plus l'afficher. Il n'est jamais envoyé au serveur." }
                 h2 { "Journaux techniques" }
@@ -112,12 +114,14 @@ pub fn confidentialite(l: Langue) -> String {
             "/confidentialite",
             "/en/privacy",
             "Privacy — Arthur Puechberty's glove",
-            "Privacy on gant.arthurp.fr: no cookies, no audience measurement.",
+            "Privacy on gant.arthurp.fr: no cookies, anonymous audience measurement.",
             "Privacy",
             true,
             html! {
-                h2 { "Cookies, ads, analytics" }
-                p { "This site sets no cookies, shows no ads, does not measure its audience, has no forms and creates no accounts." }
+                h2 { "Cookies and ads" }
+                p { "This site sets no cookies, shows no ads, has no forms and creates no accounts." }
+                h2 { "Audience measurement" }
+                p { "Visits are counted with Umami, an open-source tool hosted on my own server: no cookies, no advertising or resale, and your IP address is not stored (it is only used to work out the country, then discarded). Statistics are anonymous and aggregated: pages viewed, country, browser, operating system, screen size and referring site, plus clicks on links (only the destination domain) and form submissions (without their content)." }
                 h2 { "Language choice" }
                 p { "If you close the banner suggesting the French version, this choice is stored in your browser (local storage) so it is not shown again. It is never sent to the server." }
                 h2 { "Technical logs" }

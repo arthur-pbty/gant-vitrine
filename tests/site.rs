@@ -51,12 +51,12 @@ async fn pages_en_francais_et_en_anglais() {
 }
 
 #[tokio::test]
-async fn le_bloc_mes_sites_liste_les_neuf_sites_dans_l_ordre() {
+async fn le_bloc_mes_sites_liste_les_onze_sites_dans_l_ordre() {
     let html = texte("/").await;
     let mut depuis = html
         .find("id=\"mes-sites\"")
         .expect("bloc Mes sites absent");
-    for (url, ..) in SITES {
+    for (url, ..) in SITES.iter().filter(|s| s.0 != "https://gant.arthurp.fr") {
         let lien = format!("href=\"{url}\"");
         let pos = html[depuis..]
             .find(&lien)
@@ -64,8 +64,8 @@ async fn le_bloc_mes_sites_liste_les_neuf_sites_dans_l_ordre() {
         depuis += pos + lien.len();
     }
     assert!(
-        !html.contains("aria-current"),
-        "aucun site n'est « ici » : ce site n'est pas dans la liste"
+        html.contains("aria-current=\"page\""),
+        "ce site doit être marqué « vous êtes ici »"
     );
     // En anglais, le bloc mène aux versions anglaises.
     assert!(texte("/en/")

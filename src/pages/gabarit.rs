@@ -53,6 +53,7 @@ pub fn gabarit(p: Page, contenu: Markup) -> String {
             head {
                 meta charset="utf-8";
                 meta name="viewport" content="width=device-width, initial-scale=1";
+                script defer src="/_a/v.js" data-website-id="f9d416b5-8335-4e09-913d-8dda93c199fd" data-domains="gant.arthurp.fr" {}
                 title { (p.titre) }
                 meta name="description" content=(p.description);
                 @if p.indexable {
@@ -104,7 +105,7 @@ pub fn gabarit(p: Page, contenu: Markup) -> String {
                 }
                 main.page-stack #contenu { (contenu) }
                 (visionneuse(l))
-                (mes_sites::mes_sites(l))
+                (mes_sites::mes_sites(SITE, l))
                 footer.website-footer {
                     span { "© 2026 Arthur Puechberty" }
                     span { (l.t("Projet du hackathon de l'IUT de Bordeaux · ", "IUT de Bordeaux hackathon project · ")) a href=(DEPOT_JEU) { (l.t("code du jeu", "game code")) } " · " a href=(DEPOT_SITE) { (l.t("code de ce site", "code of this site")) } }
