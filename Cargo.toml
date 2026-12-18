@@ -1,0 +1,33 @@
+[package]
+name = "arthur-gant"
+version = "1.0.0"
+edition = "2021"
+description = "gant.arthurp.fr : le gant pierre-feuille-ciseau du hackathon de l'IUT de Bordeaux, expliqué"
+publish = false
+
+[lib]
+name = "gant"
+path = "src/lib.rs"
+
+[[bin]]
+name = "arthur-gant"
+path = "src/main.rs"
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "signal"] }
+include_dir = "0.7"
+mime_guess = "2"
+maud = "0.27"
+serde_json = "1"
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
