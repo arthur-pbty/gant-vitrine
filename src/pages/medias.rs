@@ -27,7 +27,7 @@ impl Video {
         format!("{SITE}{}", url(&format!("media/{}.mp4", self.nom)))
     }
     pub fn image(&self) -> String {
-        format!("{SITE}{}", url(&format!("media/{}.jpg", self.nom)))
+        format!("{SITE}{}", url(&format!("media/{}.webp", self.nom)))
     }
     pub fn duree_iso(&self) -> String {
         format!("PT{}S", self.secondes)

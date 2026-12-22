@@ -166,9 +166,9 @@ fn gant(l: Langue) -> Markup {
                 p { (l.t("Du plastique souple imprimé en 3D, des fils et quatre capteurs.", "Soft 3D-printed plastic, wires and four sensors.")) }
             }
             div.galerie {
-                figure.photo.penche.zoom { img src=(url("media/gant-porte.jpg")) alt=(l.t("Le gant porté : un capteur sur chaque doigt et la carte électronique sur le dos de la main.", "The glove worn: a sensor on each finger and the circuit board on the back of the hand.")) loading="lazy" width="825" height="1100"; figcaption { (l.t("Porté", "Worn")) } }
+                figure.photo.penche.zoom { img src=(url("media/gant-porte.webp")) alt=(l.t("Le gant porté : un capteur sur chaque doigt et la carte électronique sur le dos de la main.", "The glove worn: a sensor on each finger and the circuit board on the back of the hand.")) loading="lazy" width="825" height="1100"; figcaption { (l.t("Porté", "Worn")) } }
                 (video(l, "gant", "photo"))
-                figure.photo.penche-autre.zoom { img src=(url("media/kit.jpg")) alt=(l.t("Les pièces avant montage : les bagues des doigts, la carte et l'Arduino.", "The parts before assembly: the finger rings, the board and the Arduino.")) loading="lazy" width="825" height="1100"; figcaption { (l.t("En pièces", "In parts")) } }
+                figure.photo.penche-autre.zoom { img src=(url("media/kit.webp")) alt=(l.t("Les pièces avant montage : les bagues des doigts, la carte et l'Arduino.", "The parts before assembly: the finger rings, the board and the Arduino.")) loading="lazy" width="825" height="1100"; figcaption { (l.t("En pièces", "In parts")) } }
             }
             dl.faits {
                 @for (cle, valeur) in faits { div { dt { (cle) } dd { (valeur) } } }

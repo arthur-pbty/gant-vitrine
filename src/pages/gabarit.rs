@@ -135,7 +135,7 @@ pub fn video(l: Langue, nom: &str, classe: &str) -> Markup {
     let v = crate::pages::medias::video(nom);
     html! {
         figure.(classe).zoom {
-            video src=(url(&format!("media/{nom}.mp4"))) poster=(url(&format!("media/{nom}.jpg"))) muted loop playsinline preload="metadata" controls title=(v.titre(l)) aria-label=(v.description(l)) data-auto {}
+            video src=(url(&format!("media/{nom}.mp4"))) poster=(url(&format!("media/{nom}.webp"))) muted loop playsinline preload="metadata" controls title=(v.titre(l)) aria-label=(v.description(l)) data-auto {}
         }
     }
 }

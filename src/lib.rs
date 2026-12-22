@@ -81,7 +81,7 @@ async fn sitemap() -> Response {
                 for (nom, ..) in PHOTOS {
                     s += &format!(
                         "<image:image><image:loc>{SITE}{}</image:loc></image:image>",
-                        assets::url(&format!("media/{nom}.jpg"))
+                        assets::url(&format!("media/{nom}.webp"))
                     );
                 }
                 for v in &VIDEOS {
